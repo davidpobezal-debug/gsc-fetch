@@ -1,39 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GSC Fetch – Privacy policy</title>
-<style>
-  body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1f2937;background:#fff}
-  main{max-width:720px;margin:0 auto;padding:48px 20px}
-  h1{font-size:28px;margin:0 0 8px}
-  h2{font-size:18px;margin:32px 0 8px}
-  a{color:#2563eb}
-  .muted{color:#6b7280}
-</style>
+<title>Ochrana súkromia – GSC Fetch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <h1>Privacy policy</h1>
-  <p class="muted">GSC Fetch · last updated 14 December 2026</p>
+<div class="wrap">
 
-  <h2>Data the app accesses</h2>
-  <p>GSC Fetch runs under the Google account of the person who opens it. It reads Google Search Console performance data only for properties that this account already has access to, and only when the user starts an export or turns on the monthly export.</p>
+<header class="top">
+  <a class="brand" href="./">
+    <div class="logo">G</div>
+    <div><b>GSC Fetch</b><span>Search Console → Google tabuľky</span></div>
+  </a>
+  <nav>
+    <a href="./">Appka</a>
+    <a href="./#funkcie">Funkcie</a>
+    <a href="./#povolenia">Povolenia</a>
+    <a class="active" href="privacy.html">Ochrana súkromia</a>
+  </nav>
+</header>
 
-  <h2>Where the data goes</h2>
-  <p>Exported data is written only into Google Sheets that the user adds to the app. The app keeps a short list of these sheets and their settings (sheet URL, property, date range, filters) in the user's own Google Apps Script user properties. No data is sent to the developer, stored on any other server, sold or shared with third parties.</p>
+<article class="doc">
+  <h1>Zásady ochrany súkromia</h1>
+  <p class="meta">GSC Fetch · posledná úprava 14. 12. 2026</p>
 
-  <h2>Use of Google user data</h2>
-  <p>The use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. Data is used only to provide the export functionality described above.</p>
+  <h2>K akým údajom má appka prístup</h2>
+  <p>GSC Fetch beží pod Google účtom človeka, ktorý ju otvorí. Číta výkonnostné dáta z Google Search Console (dopyty, stránky, kliknutia, impresie, priemernú pozíciu a CTR) iba pre weby, ku ktorým má tento účet prístup. Robí to len vtedy, keď používateľ spustí export alebo zapne mesačný auto-fetch.</p>
 
-  <h2>Removing access</h2>
-  <p>You can turn off the monthly export or remove a sheet in the app at any time. To revoke the app's access completely, open <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> and remove GSC Fetch. Data already written into your sheets stays there until you delete it.</p>
+  <h2>Kam sa údaje ukladajú</h2>
+  <p>Exportované dáta sa zapisujú iba do Google tabuliek, ktoré si používateľ do appky pridá. Appka si pamätá krátky zoznam týchto tabuliek a ich nastavení (odkaz na tabuľku, web, obdobie, filtre) v používateľských vlastnostiach Google Apps Script daného používateľa. Údaje sa neposielajú autorovi appky, neukladajú sa na žiadny iný server, nepredávajú sa a nezdieľajú sa s tretími stranami.</p>
 
-  <h2>Contact</h2>
-  <p>Questions can be sent through the issue tracker of this site's <a href="https://github.com/davidpobezal-debug/gsc-fetch/issues">GitHub repository</a>.</p>
+  <h2>Používanie údajov z Google API</h2>
+  <p>Používanie údajov získaných z Google API je v súlade s Google API Services User Data Policy vrátane požiadaviek Limited Use. Údaje sa používajú iba na export opísaný vyššie.</p>
 
-  <p><a href="index.html">← Back to GSC Fetch</a></p>
-</main>
+  <h2>Ako odobrať prístup</h2>
+  <ul>
+    <li>Auto-fetch vypneš alebo tabuľku odstrániš priamo v appke.</li>
+    <li>Úplne odoberieš prístup na <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, kde odstrániš GSC Fetch.</li>
+    <li>Dáta, ktoré už sú v tvojich tabuľkách, tam ostanú, kým ich nezmažeš.</li>
+  </ul>
+
+  <h2>Kontakt</h2>
+  <p>Otázky môžeš poslať cez <a href="https://github.com/davidpobezal-debug/gsc-fetch/issues">issues v GitHub repozitári</a> tejto stránky.</p>
+
+  <div class="lang" lang="en">
+    <h2>Privacy policy (English)</h2>
+    <p>GSC Fetch runs under the Google account of the person who opens it. It reads Google Search Console performance data only for properties that this account already has access to, and only when the user starts an export or turns on the monthly export.</p>
+    <p>Exported data is written only into Google Sheets that the user adds to the app. The app stores a short list of these sheets and their settings in the user's own Google Apps Script user properties. No data is sent to the developer, stored on any other server, sold or shared with third parties.</p>
+    <p>The use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+    <p>To revoke access, remove GSC Fetch at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Contact: <a href="https://github.com/davidpobezal-debug/gsc-fetch/issues">GitHub issues</a>.</p>
+  </div>
+</article>
+
+<footer>
+  <span>GSC Fetch</span>
+  <span><a href="./">Appka</a> · <a href="https://github.com/davidpobezal-debug/gsc-fetch">GitHub</a></span>
+</footer>
+
+</div>
 </body>
 </html>

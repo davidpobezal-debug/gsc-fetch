@@ -1,35 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GSC Fetch</title>
-<style>
-  body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1f2937;background:#fff}
-  main{max-width:720px;margin:0 auto;padding:48px 20px}
-  h1{font-size:28px;margin:0 0 8px}
-  h2{font-size:18px;margin:32px 0 8px}
-  a{color:#2563eb}
-  .muted{color:#6b7280}
-</style>
+<title>GSC Fetch – dáta z Google Search Console do tvojich tabuliek</title>
+<meta name="description" content="GSC Fetch je webová appka v Google Apps Script, ktorá ťahá pozície, queries a URL z Google Search Console priamo do tvojich Google tabuliek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <h1>GSC Fetch</h1>
-  <p class="muted">A small Google Apps Script web app for exporting your own Google Search Console data into your own Google Sheets.</p>
+<div class="wrap">
 
-  <h2>What it does</h2>
-  <p>After you sign in with your Google account, the app lists the Search Console properties that your account already has access to. You choose a property and a Google Sheet, and the app writes Search Console performance data (queries, pages, clicks, impressions, average position and CTR) into that sheet. It can also run a monthly export automatically.</p>
+<header class="top">
+  <a class="brand" href="./">
+    <div class="logo">G</div>
+    <div><b>GSC Fetch</b><span>Search Console → Google tabuľky</span></div>
+  </a>
+  <nav>
+    <a class="active" href="./">Appka</a>
+    <a href="#funkcie">Funkcie</a>
+    <a href="#povolenia">Povolenia</a>
+    <a href="privacy.html">Ochrana súkromia</a>
+  </nav>
+</header>
 
-  <h2>Permissions it asks for</h2>
-  <ul>
-    <li><b>Search Console (read-only)</b> – to read performance data of properties you already have access to.</li>
-    <li><b>Google Sheets</b> – to write the exported data into the spreadsheets you add.</li>
-    <li><b>External requests</b> – to call the Search Console API.</li>
-    <li><b>Triggers</b> – to run the optional monthly export.</li>
-  </ul>
+<section class="hero">
+  <div>
+    <span class="eyebrow">Google Apps Script · webová appka</span>
+    <h1>Dáta zo Search Console <em>priamo do tvojich tabuliek</em></h1>
+    <p class="lead">Prihlásiš sa svojím Google účtom a appka ti ukáže všetky weby, ku ktorým máš v Search Console prístup. Vyberieš web a tabuľku a appka do nej zapíše pozície, queries a URL. Raz mesačne to vie spraviť aj sama.</p>
+    <div class="chips">
+      <span class="chip">Pozície</span>
+      <span class="chip">Queries</span>
+      <span class="chip">Queries + URL</span>
+      <span class="chip">Rok + mesiace</span>
+      <span class="chip">Auto-fetch</span>
+    </div>
+  </div>
 
-  <p><a href="privacy.html">Privacy policy</a></p>
-</main>
+  <div class="mock" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="target">
+      <div class="target-top">
+        <div>
+          <div class="target-name">Pozície – môj web</div>
+          <span class="site">sc-domain:priklad.sk</span>
+        </div>
+        <div class="switch"><span class="slider"></span>Auto-fetch</div>
+      </div>
+      <div class="fields">
+        <div class="fld"><small>Dni</small><div>30</div></div>
+        <div class="fld"><small>Max riadkov</small><div>25000</div></div>
+        <div class="fld"><small>Jazyk. verzie</small><div>Všetky URL</div></div>
+      </div>
+      <div class="btns">
+        <span class="btn primary">▶ Pozície</span>
+        <span class="btn">Všetky queries</span>
+        <span class="btn">Queries + URL</span>
+      </div>
+      <div class="sep btns">
+        <span class="btn">Posledných 12 mesiacov</span>
+        <span class="btn primary">⏱ Rok + mesiace</span>
+      </div>
+    </div>
+    <div class="status">✅ Hotovo – GSC QU 2026-11: 18 432 riadkov</div>
+  </div>
+</section>
+
+<section class="section" id="funkcie">
+  <h2>Čo appka vie</h2>
+  <p class="sub">Všetko sa zapisuje do tabuliek, ktoré si do appky pridáš sám.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">▶</div><h3>Pozície kľúčových slov</h3><p>Pre slová z hárka „Pozície“ zapíše priemernú pozíciu, impresie a najčastejšiu landing page za minulý mesiac, aj s porovnaním oproti predchádzajúcemu.</p></div>
+    <div class="card"><div class="icon">Q</div><h3>Všetky queries</h3><p>Zoznam dopytov s kliknutiami, impresiami, pozíciou a CTR za zvolený počet dní.</p></div>
+    <div class="card"><div class="icon">⇄</div><h3>Queries + URL</h3><p>Dopyty spolu so stránkami, na ktoré sa zobrazujú. Hodí sa na hľadanie kanibalizácie.</p></div>
+    <div class="card"><div class="icon">⏱</div><h3>Rok + jednotlivé mesiace</h3><p>Najprv celé obdobie a potom každý mesiac do samostatného hárka, aby sa dal sledovať vývoj v čase. Queries + URL, iba queries alebo iba URL.</p></div>
+    <div class="card"><div class="icon">↻</div><h3>Mesačný auto-fetch</h3><p>Pozície sa môžu načítať samy 1. deň v mesiaci medzi 8:00 a 9:00. Stránka pritom nemusí byť otvorená.</p></div>
+    <div class="card"><div class="icon">/xx/</div><h3>Jazykové verzie</h3><p>Filter URL podľa jazykovej verzie, napríklad iba stránky bez prefixu alebo iba /pl/ a /hu/.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Ako to funguje</h2>
+  <p class="sub">Appka beží pod účtom, ktorým ju otvoríš. Vidí len to, k čomu máš prístup ty.</p>
+  <div class="steps">
+    <div class="step"><div><b>Otvor appku a povoľ prístup</b><span>Stačí raz. V okne Google zaškrtni všetky políčka, inak sa bude pýtať znova.</span></div></div>
+    <div class="step"><div><b>Pridaj tabuľku a vyber web</b><span>Vlož odkaz na Google tabuľku a z ponuky vyber web zo svojej Search Console.</span></div></div>
+    <div class="step"><div><b>Spusti export alebo zapni auto-fetch</b><span>Výsledky sa zapíšu do nových hárkov v tvojej tabuľke.</span></div></div>
+  </div>
+</section>
+
+<section class="section" id="povolenia">
+  <h2>Povolenia, ktoré appka žiada</h2>
+  <p class="sub">Appka nie je overená spoločnosťou Google, preto pri prvom spustení uvidíš upozornenie „Google túto aplikáciu neoveril“. Pokračuj cez „Rozšírené“.</p>
+  <div class="perm">
+    <div><b>Search Console (iba čítanie)</b><span>Číta výkonnostné dáta webov, ku ktorým už máš prístup. Nič v Search Console nemení.</span></div>
+    <div><b>Google tabuľky</b><span>Zapisuje exporty do tabuliek, ktoré do appky pridáš.</span></div>
+    <div><b>Externé požiadavky</b><span>Volanie Search Console API.</span></div>
+    <div><b>Spúšťače (triggery)</b><span>Mesačný auto-fetch, iba ak ho zapneš.</span></div>
+  </div>
+</section>
+
+<div class="note">Dáta neodchádzajú nikam inam než do tvojich tabuliek. Podrobnosti sú v <a href="privacy.html">zásadách ochrany súkromia</a>.</div>
+
+<footer>
+  <span>GSC Fetch</span>
+  <span><a href="privacy.html">Ochrana súkromia</a> · <a href="https://github.com/davidpobezal-debug/gsc-fetch">GitHub</a></span>
+</footer>
+
+</div>
 </body>
 </html>
